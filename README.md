@@ -47,28 +47,53 @@ Sales-Analytics-PowerBI-SQL/
 
 ## 🚀 Getting Started
 
-### Step 1 — Set Up the Database
+### Prerequisites
 
-Use any SQL tool: **MySQL Workbench**, **pgAdmin**, **SQL Server**, or **DB Browser for SQLite**.
+- **MySQL Server** (8.0+) installed and running
+- **MySQL command-line client** (`mysql`) in your PATH
 
-```sql
--- Run in order:
-source sql/01_create_tables.sql
-source sql/02_insert_data.sql
+### Step 1 — Set Up the Database (MySQL)
+
+Open **Windows PowerShell** in the repository folder, then start the MySQL client and run the scripts with `SOURCE`:
+
+```powershell
+# From the repo root (e.g., C:\path\to\sales-analytics-claude-test)
+mysql -u root -p
 ```
 
-### Step 2 — Run Analysis Queries
+At the `mysql>` prompt, run each script in order:
 
 ```sql
-source sql/04_sales_analysis.sql
+SOURCE sql/01_create_tables.sql;
+SOURCE sql/02_insert_data.sql;
+```
+
+> **Note:** The SQL scripts use MySQL syntax (`AUTO_INCREMENT`, `DATE_FORMAT`, backticks). They are not compatible with SQLite, PostgreSQL, or SQL Server without modification.
+
+### Step 2 — Run Analysis Queries (MySQL)
+
+From the same MySQL prompt (or start a new one), run the analysis scripts:
+
+```sql
+SOURCE sql/03_basic_queries.sql;
+SOURCE sql/04_sales_analysis.sql;
+SOURCE sql/05_advanced_queries.sql;
+SOURCE sql/06_views.sql;
+```
+
+To exit the MySQL prompt:
+
+```sql
+EXIT;
 ```
 
 ### Step 3 — Connect Power BI
 
 1. Open Power BI Desktop
-2. Click **Get Data → MySQL / SQL Server / CSV**
-3. Connect to your database OR import `data/sales_data.csv`
-4. Follow `powerbi/dashboard_guide.md`
+2. Click **Get Data → MySQL Database**
+3. Server: `localhost`, Database: `sales_analytics`
+4. Select the view `vw_sales_detail` (created by `06_views.sql`) or import `data/sales_data.csv`
+5. Follow `powerbi/dashboard_guide.md`
 
 ---
 
@@ -100,7 +125,7 @@ source sql/04_sales_analysis.sql
 
 | Tool | Purpose |
 |------|---------|
-| SQL (MySQL/SQLite) | Data storage and analysis |
+| MySQL 8.0+ | Data storage and analysis |
 | Power BI Desktop | Interactive dashboards |
 | Python | Sample data generation |
 | CSV | Data export / import |
